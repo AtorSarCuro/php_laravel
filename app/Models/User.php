@@ -17,11 +17,19 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+
     protected $fillable = [
         'name',
         'email',
         'password',
+        'google_id',
+        'avatar',
     ];
+
+    public function setPasswordAttribute($value)
+    {
+        $this->attributes['password'] = $value ? bcrypt($value) : null;
+    }
 
     /**
      * The attributes that should be hidden for serialization.
